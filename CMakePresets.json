@@ -1,0 +1,55 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "clang-cl",
+      "displayName": "Clang-CL / Ninja (Debug)",
+      "description": "Primary build: clang-cl + Ninja, exports compile_commands.json for clangd.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/Build/clang-cl",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "clang-cl-release",
+      "displayName": "Clang-CL / Ninja (Release)",
+      "inherits": "clang-cl",
+      "binaryDir": "${sourceDir}/Build/clang-cl-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "msvc",
+      "displayName": "MSVC / Visual Studio 2022 (x64)",
+      "description": "Fallback build using the MSVC toolchain.",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/Build/msvc"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clang-cl",
+      "configurePreset": "clang-cl"
+    },
+    {
+      "name": "clang-cl-release",
+      "configurePreset": "clang-cl-release"
+    },
+    {
+      "name": "msvc",
+      "configurePreset": "msvc",
+      "configuration": "Debug"
+    }
+  ]
+}
